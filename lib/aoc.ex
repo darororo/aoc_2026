@@ -32,4 +32,8 @@ defmodule AOC do
     |> Stream.reject(&(&1 == ""))
     |> Enum.to_list()
   end
+
+  def priv_path(path) when is_binary(path) do
+    Application.app_dir(:aoc_2026, "priv/" <> path)
+  end
 end
