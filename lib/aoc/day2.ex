@@ -1,25 +1,16 @@
 defmodule AOC.Day2 do
-  def solve_part1() do
-    [colors] =
-      AOC.priv_path("day2/part1")
-      |> File.stream!()
-      |> Enum.map(&String.trim/1)
-      |> Enum.to_list()
+  @colors AOC.priv_path("day2/part1")
+          |> File.read!()
+          |> String.trim()
+          |> String.graphemes()
 
-    colors
-    |> String.graphemes()
+  def solve_part1() do
+    @colors
     |> sum()
   end
 
   def solve_part2() do
-    [colors] =
-      AOC.priv_path("day2/part1")
-      |> File.stream!()
-      |> Enum.map(&String.trim/1)
-      |> Enum.to_list()
-
-    colors
-    |> String.graphemes()
+    @colors
     |> rearrange()
     |> sum()
   end
