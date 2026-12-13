@@ -1,4 +1,16 @@
 defmodule AOC.Day2 do
+  def solve() do
+    [colors] =
+      AOC.priv_path("day2/part1")
+      |> File.stream!()
+      |> Enum.map(&String.trim/1)
+      |> Enum.to_list()
+
+    colors
+    |> String.graphemes()
+    |> sum()
+  end
+
   def cost(color) when is_bitstring(color) do
     case color do
       "r" -> 0
